@@ -1,0 +1,105 @@
+clc;
+clear;
+close all;
+
+%% STEP 1: Generate Speech-Like Signal
+Fs = 8000;              % Sampling frequency
+t = 0:1/Fs:2;           % 2 seconds duration
+
+% Create artificial speech-like waveform
+x = sin(2*pi*300*t) + 0.5*sin(2*pi*600*t) + 0.3*sin(2*pi*900*t);
+
+%% STEP 2: Add Noise
+noise = 0.7 * randn(size(x));
+x_noisy = x + noise;
+
+%% STEP 3: Design FIR Low Pass Filter
+filter_order = 50;
+cutoff_frequency = 0.3;   % Normalized frequency (0 to 1)
+h = fir1(filter_order, cutoff_frequency);
+
+%% STEP 4: Apply Convolution
+y = conv(x_noisy, h, 'same');
+
+%% STEP 5: Calculate SNR
+
+snr_noisy = 10 * log10(sum(x.^2) / sum((x - x_noisy).^2));
+snr_filtered = 10 * log10(sum(x.^2) / sum((x - y).^2));
+
+fprintf('SNR of Noisy Signal: %.2f dB\n', snr_noisy);
+fprintf('SNR after Filtering: %.2f dB\n', snr_filtered);
+
+%% STEP 6: Plot Signals
+figure;
+
+subplot(3,1,1)
+plot(t,x)
+title('Original Speech-Like Signal')
+
+subplot(3,1,2)
+plot(t,x_noisy)
+title('Noisy Signal')
+
+subplot(3,1,3)
+plot(t,y)
+title('Filtered Signal (After Convolution)')
+
+%% STEP 7: Play Audio
+disp('Playing Noisy Signal...');
+sound(x_noisy, Fs);
+pause(3);
+
+disp('Playing Enhanced Signal...');
+sound(y, Fs);clc;
+clear;
+close all;
+
+%% STEP 1: Generate Speech-Like Signal
+Fs = 8000;              % Sampling frequency
+t = 0:1/Fs:2;           % 2 seconds duration
+
+% Create artificial speech-like waveform
+x = sin(2*pi*300*t) + 0.5*sin(2*pi*600*t) + 0.3*sin(2*pi*900*t);
+
+%% STEP 2: Add Noise
+noise = 0.7 * randn(size(x));
+x_noisy = x + noise;
+
+%% STEP 3: Design FIR Low Pass Filter
+filter_order = 50;
+cutoff_frequency = 0.3;   % Normalized frequency (0 to 1)
+h = fir1(filter_order, cutoff_frequency);
+
+%% STEP 4: Apply Convolution
+y = conv(x_noisy, h, 'same');
+
+%% STEP 5: Calculate SNR
+
+snr_noisy = 10 * log10(sum(x.^2) / sum((x - x_noisy).^2));
+snr_filtered = 10 * log10(sum(x.^2) / sum((x - y).^2));
+
+fprintf('SNR of Noisy Signal: %.2f dB\n', snr_noisy);
+fprintf('SNR after Filtering: %.2f dB\n', snr_filtered);
+
+%% STEP 6: Plot Signals
+figure;
+
+subplot(3,1,1)
+plot(t,x)
+title('Original Speech-Like Signal')
+
+subplot(3,1,2)
+plot(t,x_noisy)
+title('Noisy Signal')
+
+subplot(3,1,3)
+plot(t,y)
+title('Filtered Signal (After Convolution)')
+
+%% STEP 7: Play Audio
+disp('Playing Noisy Signal...');
+sound(x_noisy, Fs);
+pause(3);
+
+disp('Playing Enhanced Signal...');
+sound(y, Fs);
